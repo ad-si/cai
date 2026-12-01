@@ -284,7 +284,7 @@ Unnamed questions are named q1, q2, … by their position.
     prompt: Vec<String>,
   },
 
-  /// Generate a video (default: Google Gemini Omni 1.1 Flash)
+  /// Generate a video (default: Google Gemini Omni 1.2 Flash)
   Video {
     /// Video model: a provider for its default model
     /// (`google`, `xai`, `bfl`), a model id, or `<provider>/<model>`

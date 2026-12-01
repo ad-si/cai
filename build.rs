@@ -2,10 +2,17 @@ use std::env;
 use std::fs;
 use std::path::Path;
 
-const GOOGLE_MODEL_MAPPING_SRC: [(&str, &str); 39] = [
+const GOOGLE_MODEL_MAPPING_SRC: [(&str, &str); 45] = [
   // Default models
-  // Gemini 4 (Argon = flagship reasoning model)
-  ("gemini-4", "gemini-4-argon"),
+  // Gemini 4 (Carbon = strongest reasoning, Argon = efficient reasoning,
+  // Neon = fast frontier, Hydrogen = everyday)
+  ("gemini-4", "gemini-4-carbon"),
+  ("gemini-carbon", "gemini-4-carbon"),
+  ("carbon", "gemini-4-carbon"),
+  ("gemini-neon", "gemini-4-neon"),
+  ("neon", "gemini-4-neon"),
+  ("gemini-hydrogen", "gemini-4-hydrogen"),
+  ("hydrogen", "gemini-4-hydrogen"),
   ("gemini-argon", "gemini-4-argon"),
   ("argon", "gemini-4-argon"),
   ("ar", "gemini-4-argon"),
@@ -34,15 +41,15 @@ const GOOGLE_MODEL_MAPPING_SRC: [(&str, &str); 39] = [
   ("lyria-clip", "lyria-3-clip-preview"),
   ("clip", "lyria-3-clip-preview"),
   // Speech models
-  ("tts", "gemini-3.1-flash-tts-preview"),
-  ("say", "gemini-3.1-flash-tts-preview"),
+  ("tts", "gemini-3.8-flash-tts"),
+  ("say", "gemini-3.8-flash-tts"),
   ("transcribe", "gemini-3.5-transcribe"),
   // Embedding models
   ("embed", "gemini-embedding-2"),
   ("embedding", "gemini-embedding-2"),
   // Any-to-any model (also generates videos)
-  ("omni", "gemini-omni-1.1-flash"),
-  ("video", "gemini-omni-1.1-flash"),
+  ("omni", "gemini-omni-1.2-flash"),
+  ("video", "gemini-omni-1.2-flash"),
   // Open models (Gemma)
   ("gemma", "gemma-4-31b-it"),
   ("gemma-4", "gemma-4-31b-it"),

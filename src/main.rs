@@ -1089,7 +1089,7 @@ async fn exec_with_args(args: Args, stdin: &str) {
         let models = vec![
           Model::Model(Provider::Anthropic, "claude-sonnet-5-5".to_string()),
           Model::Model(Provider::Cerebras, "gpt-oss-120b".to_string()),
-          Model::Model(Provider::Google, "gemini-2.5-flash".to_string()),
+          Model::Model(Provider::Google, "gemini-3.8-flash".to_string()),
           Model::Model(Provider::Groq, "openai/gpt-oss-20b".to_string()),
           Model::Model(Provider::Llamafile, "".to_string()),
           Model::Model(Provider::OpenAI, "gpt-5.6-terra".to_string()),

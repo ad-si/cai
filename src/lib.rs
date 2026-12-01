@@ -830,8 +830,8 @@ fn tier_model(provider: Provider, tier: Tier) -> Option<Model> {
     (Provider::Anthropic, Tier::Smart) => "claude-fable-5-2",
     (Provider::Google, Tier::Fast) => "gemini-3.5-flash-lite",
     (Provider::Google, Tier::Balanced) => "gemini-3.8-flash",
-    (Provider::Google, Tier::Strong) => "gemini-3.1-pro-preview",
-    (Provider::Google, Tier::Smart) => "gemini-4-argon",
+    (Provider::Google, Tier::Strong) => "gemini-4-neon",
+    (Provider::Google, Tier::Smart) => "gemini-4-carbon",
     _ => return None,
   };
   Some(Model::Model(provider, model_id.to_string()))
@@ -2665,7 +2665,7 @@ const OCR_PROMPT: &str = "Extract and return all text from this image. \
   Just the text and no explanation!";
 
 /// Gemini model used to extract text from images at high media resolution
-const GOOGLE_OCR_MODEL: &str = "gemini-3.1-pro-preview";
+const GOOGLE_OCR_MODEL: &str = "gemini-4-neon";
 
 /// Model used to extract text from images by default
 const OPENAI_OCR_MODEL: &str = "gpt-5.6-terra";
@@ -2963,7 +2963,7 @@ pub const TRANSCRIPTION_MODELS: &[(Provider, &str)] = &[
 ];
 pub const SPEECH_MODELS: &[(Provider, &str)] = &[
   (Provider::OpenAI, "gpt-4o-mini-tts"),
-  (Provider::Google, "gemini-3.1-flash-tts-preview"),
+  (Provider::Google, "gemini-3.8-flash-tts"),
   (Provider::Mistral, "voxtral-mini-tts-latest"),
 ];
 pub const IMAGE_MODELS: &[(Provider, &str)] = &[
@@ -2973,7 +2973,7 @@ pub const IMAGE_MODELS: &[(Provider, &str)] = &[
   (Provider::Bfl, "flux-3-image"),
 ];
 pub const VIDEO_MODELS: &[(Provider, &str)] = &[
-  (Provider::Google, "gemini-omni-1.1-flash"),
+  (Provider::Google, "gemini-omni-1.2-flash"),
   (Provider::XAI, "grok-imagine-video-1.5"),
   (Provider::Bfl, "flux-3-video"),
 ];
@@ -4628,7 +4628,7 @@ mod tests {
         Tier::Smart,
         (Provider::Anthropic, "claude-fable-5-2")
       ),
-      "Google gemini-4-argon"
+      "Google gemini-4-carbon"
     );
     assert_eq!(
       resolve(&anthropic, Tier::Strong, sol),
@@ -4879,7 +4879,7 @@ mod tests {
 
     // Omni takes the prompt as a plain string
     assert_eq!(body_for("omni")["input"], "test");
-    assert_eq!(body_for("omni")["model"], "gemini-omni-1.1-flash");
+    assert_eq!(body_for("omni")["model"], "gemini-omni-1.2-flash");
 
     // Image and audio models request their modality explicitly
     let image_config = &body_for("image")["generationConfig"];
