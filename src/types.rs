@@ -591,12 +591,6 @@ for all supported model ids):"
     /// The prompt to send to the AI model
     prompt: Vec<String>,
   },
-  /// - Sonar Reasoning
-  #[clap(name = "sonreas", visible_alias = "sr")]
-  SonarReasoning {
-    /// The prompt to send to the AI model
-    prompt: Vec<String>,
-  },
   /// - Sonar Reasoning Pro
   #[clap(name = "sonreaspro", visible_alias = "srp")]
   SonarReasoningPro {
@@ -893,7 +887,6 @@ impl Commands {
       Commands::Perplexity { .. } => None,
       Commands::Sonar { .. } => None,
       Commands::SonarPro { .. } => None,
-      Commands::SonarReasoning { .. } => None,
       Commands::SonarReasoningPro { .. } => None,
       Commands::SonarDeepResearch { .. } => None,
       Commands::Mistral { .. } => None,
@@ -1004,7 +997,6 @@ impl Commands {
       Commands::Grok { .. } => Some("grok"),
       Commands::Sonar { .. } => Some("sonar"),
       Commands::SonarPro { .. } => Some("sonpro"),
-      Commands::SonarReasoning { .. } => Some("sonreas"),
       Commands::SonarReasoningPro { .. } => Some("sonreaspro"),
       Commands::SonarDeepResearch { .. } => Some("sondeep"),
 

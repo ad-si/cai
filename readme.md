@@ -217,7 +217,6 @@ Commands:
   perplexity  Perplexity [aliases: pe]
   son         - Sonar
   sonpro      - Sonar Pro [aliases: sp]
-  sonreas     - Sonar Reasoning [aliases: sr]
   sonreaspro  - Sonar Reasoning Pro [aliases: srp]
   sondeep     - Sonar Deep Research [aliases: sdr]
   mistral     Mistral [aliases: mi]

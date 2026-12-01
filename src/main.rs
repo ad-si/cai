@@ -1048,18 +1048,6 @@ async fn exec_with_args(args: Args, stdin: &str) {
         )
         .await
       }
-      Commands::SonarReasoning { prompt } => {
-        let model = shortcut_model(
-          &cmd,
-          Model::Model(Provider::Perplexity, "sonar-reasoning".to_string()),
-        );
-        submit_prompt(
-          &Some(&model),
-          &opts,
-          &format!("{stdin}{}", prompt.join(" ")),
-        )
-        .await
-      }
       Commands::SonarReasoningPro { prompt } => {
         let model = shortcut_model(
           &cmd,
