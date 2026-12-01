@@ -103,7 +103,7 @@ and models your subscription doesn't offer still use the API,
 so they require an API key.
 Answers via a CLI aren't streamed.
 Prompts without a model also prefer the subscriptions
-(Claude Haiku via Claude Code, then GPT-5.6 Luna via Codex)
+(Claude Haiku via Claude Code, then GPT-6 Luna via Codex)
 before falling back to the APIs,
 unless `shortcut_models.fast` sets another default model.
 
@@ -169,16 +169,16 @@ Commands:
               and/or images
   run         Generate a shell command from a prompt and confirm before executing it
   agent       Run an agentic loop with tool use to fulfill a request
-  image       Generate an image (default: OpenAI GPT-Image-2.5 Flare) [aliases: img]
+  image       Generate an image (default: OpenAI GPT-Image-2.6 Flare) [aliases: img]
   photo       Generate a photorealistic image that looks like a camera photo
-  imgedit     Edit 1 or more images using GPT-Image-2.5 Sunburst (pass image files followed by the
+  imgedit     Edit 1 or more images using GPT-Image-2.6 Sunburst (pass image files followed by the
               edit prompt as the last argument) [aliases: imge]
   say         Convert text to speech (default: OpenAI GPT-4o mini TTS) [aliases: tts]
   music       Generate music (default: Google Lyria 3.5)
   video       Generate a video (default: Google Gemini Omni 1.2 Flash)
   embed       Convert text into an embedding vector (default: Google Gemini Embedding 2)
   transcribe  Transcribe an audio file (default: OpenAI GPT-Transcribe)
-  ocr         Extract text from an image or PDF (default: OpenAI GPT-5.6 Terra, Google Gemini for
+  ocr         Extract text from an image or PDF (default: OpenAI GPT-6.1 Terra, Google Gemini for
               HEIC images, Mistral OCR for PDFs)
   rename      Analyze and rename files to timestamp + title (e.g. 2025-08-19t2041_invoice_car.pdf)
   changelog   Generate a changelog starting from a given commit
@@ -201,9 +201,12 @@ Commands:
   cerebras    Cerebras [aliases: ce]
   deepseek    DeepSeek [aliases: ds]
   openai      OpenAI [aliases: op]
-  gpt5        - GPT-5.6 Sol shortcut [aliases: gpt, gp]
-  gpt5m       - GPT-5.6 Terra shortcut [aliases: gm]
-  gpt5n       - GPT-5.6 Luna shortcut [aliases: gn]
+  gpt6        - GPT-6.2 Sol shortcut [aliases: gpt, gp]
+  gpt6m       - GPT-6.1 Terra shortcut [aliases: gm]
+  gpt6n       - GPT-6 Luna shortcut [aliases: gn]
+  gpt5        - GPT-5.6 Sol shortcut
+  gpt5m       - GPT-5.6 Terra shortcut
+  gpt5n       - GPT-5.6 Luna shortcut
   gpt41       - gpt-4.1 shortcut
   gpt41m      - gpt-4.1-mini shortcut
   anthropic   Anthropic [aliases: an]
@@ -314,7 +317,7 @@ The provider must be one of:
 `openai`, `llamafile`, `ollama`, `xai`, `perplexity`, `mistral`, `apple`.
 
 The key for a shortcut is its subcommand name
-(e.g. `gpt5m`, `sonpro`).
+(e.g. `gpt6m`, `sonpro`).
 Shortcuts that already take an explicit model argument
 (`anthropic`, `openai`, `ollama`, …) and modality-specific commands
 (image generation, text-to-speech, OCR) cannot be overridden this way.

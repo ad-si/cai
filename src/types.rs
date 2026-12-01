@@ -227,7 +227,7 @@ Unnamed questions are named q1, q2, … by their position.
     prompt: Vec<String>,
   },
 
-  /// Generate an image (default: OpenAI GPT-Image-2.5 Flare)
+  /// Generate an image (default: OpenAI GPT-Image-2.6 Flare)
   #[clap(visible_alias = "img")]
   Image {
     /// Image model: a provider for its default model
@@ -247,7 +247,7 @@ Unnamed questions are named q1, q2, … by their position.
     prompt: Vec<String>,
   },
 
-  /// Edit 1 or more images using GPT-Image-2.5 Sunburst
+  /// Edit 1 or more images using GPT-Image-2.6 Sunburst
   /// (pass image files followed by the edit prompt as the last argument)
   #[clap(
     name = "imgedit",
@@ -329,7 +329,7 @@ Unnamed questions are named q1, q2, … by their position.
     file: String,
   },
 
-  /// Extract text from an image or PDF (default: OpenAI GPT-5.6 Terra,
+  /// Extract text from an image or PDF (default: OpenAI GPT-6.1 Terra,
   /// Google Gemini for HEIC images, Mistral OCR for PDFs)
   Ocr {
     /// OCR model: a provider for its default model
@@ -395,7 +395,7 @@ Unnamed questions are named q1, q2, … by their position.
 - Cerebras GPT OSS 120B
 - Anthropic Claude Sonnet 5.5
 - Google Gemini 3.8 Flash
-- OpenAI GPT-5.6 Terra
+- OpenAI GPT-6.1 Terra
 - Ollama Llama 3
 - Llamafile
 "))]
@@ -472,20 +472,38 @@ Unnamed questions are named q1, q2, … by their position.
     #[clap(required(true))]
     prompt: Vec<String>,
   },
+  /// - GPT-6.2 Sol shortcut
+  #[clap(name = "gpt6", visible_alias = "gpt", visible_alias = "gp")]
+  Gpt6 {
+    /// The prompt to send to the AI model
+    prompt: Vec<String>,
+  },
+  /// - GPT-6.1 Terra shortcut
+  #[clap(name = "gpt6m", visible_alias = "gm")]
+  Gpt6Mini {
+    /// The prompt to send to the AI model
+    prompt: Vec<String>,
+  },
+  /// - GPT-6 Luna shortcut
+  #[clap(name = "gpt6n", visible_alias = "gn")]
+  Gpt6Nano {
+    /// The prompt to send to the AI model
+    prompt: Vec<String>,
+  },
   /// - GPT-5.6 Sol shortcut
-  #[clap(name = "gpt5", visible_alias = "gpt", visible_alias = "gp")]
+  #[clap(name = "gpt5")]
   Gpt5 {
     /// The prompt to send to the AI model
     prompt: Vec<String>,
   },
   /// - GPT-5.6 Terra shortcut
-  #[clap(name = "gpt5m", visible_alias = "gm")]
+  #[clap(name = "gpt5m")]
   Gpt5Mini {
     /// The prompt to send to the AI model
     prompt: Vec<String>,
   },
   /// - GPT-5.6 Luna shortcut
-  #[clap(name = "gpt5n", visible_alias = "gn")]
+  #[clap(name = "gpt5n")]
   Gpt5Nano {
     /// The prompt to send to the AI model
     prompt: Vec<String>,
@@ -894,6 +912,9 @@ impl Commands {
       Commands::Deepseek { .. } => None,
       Commands::Llama3 { .. } => None,
       Commands::Openai { .. } => None,
+      Commands::Gpt6 { .. } => None,
+      Commands::Gpt6Mini { .. } => None,
+      Commands::Gpt6Nano { .. } => None,
       Commands::Gpt5 { .. } => None,
       Commands::Gpt5Mini { .. } => None,
       Commands::Gpt5Nano { .. } => None,
@@ -985,6 +1006,9 @@ impl Commands {
       Commands::Gemini { .. } => Some("gemini"),
       Commands::GeminiFlash { .. } => Some("flash"),
       Commands::Llama3 { .. } => Some("llama"),
+      Commands::Gpt6 { .. } => Some("gpt6"),
+      Commands::Gpt6Mini { .. } => Some("gpt6m"),
+      Commands::Gpt6Nano { .. } => Some("gpt6n"),
       Commands::Gpt5 { .. } => Some("gpt5"),
       Commands::Gpt5Mini { .. } => Some("gpt5m"),
       Commands::Gpt5Nano { .. } => Some("gpt5n"),

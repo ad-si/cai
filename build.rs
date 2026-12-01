@@ -190,40 +190,47 @@ const OLLAMA_MODEL_MAPPING_SRC: [(&str, &str); 21] = [
   ("llama2", "llama2"),
 ];
 
-const OPENAI_MODEL_MAPPING_SRC: [(&str, &str); 45] = [
+const OPENAI_MODEL_MAPPING_SRC: [(&str, &str); 51] = [
   // Default models
-  ("gpt", "gpt-5.6-sol"),
-  ("mini", "gpt-5.6-terra"),
-  ("m", "gpt-5.6-terra"),
-  ("nano", "gpt-5.6-luna"),
-  ("n", "gpt-5.6-luna"),
-  ("image", "gpt-image-2.5-flare"),
+  ("gpt", "gpt-6.2-sol"),
+  ("mini", "gpt-6.1-terra"),
+  ("m", "gpt-6.1-terra"),
+  ("nano", "gpt-6-luna"),
+  ("n", "gpt-6-luna"),
+  ("image", "gpt-image-2.6-flare"),
   ("tts", "gpt-4o-mini-tts"),
   ("transcribe", "gpt-transcribe"),
   ("diarize", "gpt-4o-transcribe-diarize"),
-  // GPT-6 (Astra = flagship)
-  ("gpt6", "gpt-6-astra"),
-  ("6", "gpt-6-astra"),
-  ("astra", "gpt-6-astra"),
-  ("gpt6astra", "gpt-6-astra"),
+  // GPT-6 (Astra = smartest, Sol = flagship, Terra = balanced, Luna = fastest)
+  ("gpt6", "gpt-6.2-astra"),
+  ("6", "gpt-6.2-astra"),
+  ("astra", "gpt-6.2-astra"),
+  ("gpt6astra", "gpt-6.2-astra"),
+  ("sol", "gpt-6.2-sol"),
+  ("gpt6sol", "gpt-6.2-sol"),
+  ("terra", "gpt-6.1-terra"),
+  ("gpt6terra", "gpt-6.1-terra"),
+  ("luna", "gpt-6-luna"),
+  ("gpt6luna", "gpt-6-luna"),
+  // GPT-6.2
+  ("gpt6.2", "gpt-6.2-astra"),
+  ("6.2", "gpt-6.2-astra"),
   // GPT-5.1
   ("gpt5.1", "gpt-5.1"),
   ("5.1", "gpt-5.1"),
-  // GPT-5.6 (Sol = flagship, Terra = balanced, Luna = fastest)
+  // GPT-5.6
   ("gpt5.6", "gpt-5.6-sol"),
   ("5.6", "gpt-5.6-sol"),
-  ("sol", "gpt-5.6-sol"),
   ("gpt5.6sol", "gpt-5.6-sol"),
-  ("terra", "gpt-5.6-terra"),
   ("gpt5.6terra", "gpt-5.6-terra"),
-  ("luna", "gpt-5.6-luna"),
   ("gpt5.6luna", "gpt-5.6-luna"),
   // GPT Image (Flare = fast generation, Sunburst = precise editing)
-  ("gptimage", "gpt-image-2.5-flare"),
-  ("gpt-image", "gpt-image-2.5-flare"),
+  ("gptimage", "gpt-image-2.6-flare"),
+  ("gpt-image", "gpt-image-2.6-flare"),
+  ("gpt-image-2.6", "gpt-image-2.6-flare"),
   ("gpt-image-2.5", "gpt-image-2.5-flare"),
-  ("flare", "gpt-image-2.5-flare"),
-  ("sunburst", "gpt-image-2.5-sunburst"),
+  ("flare", "gpt-image-2.6-flare"),
+  ("sunburst", "gpt-image-2.6-sunburst"),
   // GPT-4
   ("gpt4", "gpt-4.1"),
   ("gpt4mini", "gpt-4.1-mini"),

@@ -316,7 +316,7 @@ async fn exec_with_args(args: Args, stdin: &str) {
         let model = shortcut_tiered_model(
           &cmd,
           Tier::Balanced,
-          Model::Model(Provider::OpenAI, "gpt-5.6-sol".to_string()),
+          Model::Model(Provider::OpenAI, "gpt-6.2-sol".to_string()),
         );
         submit_prompt(&Some(&model), &opts, &format!("{stdin}{value_prompt}"))
           .await
@@ -346,7 +346,7 @@ async fn exec_with_args(args: Args, stdin: &str) {
         let model = shortcut_tiered_model(
           &cmd,
           Tier::Balanced,
-          Model::Model(Provider::OpenAI, "gpt-5.6-terra".to_string()),
+          Model::Model(Provider::OpenAI, "gpt-6.1-terra".to_string()),
         );
         submit_prompt(&Some(&model), &opts_svg, &format!("{stdin}{svg_prompt}"))
           .await
@@ -534,7 +534,7 @@ async fn exec_with_args(args: Args, stdin: &str) {
         let model = shortcut_tiered_model(
           &cmd,
           Tier::Balanced,
-          Model::Model(Provider::OpenAI, "gpt-5.6-sol".to_string()),
+          Model::Model(Provider::OpenAI, "gpt-6.2-sol".to_string()),
         );
         submit_prompt(&Some(&model), &opts, &reply_prompt).await
       }
@@ -649,7 +649,7 @@ async fn exec_with_args(args: Args, stdin: &str) {
         let model = shortcut_tiered_model(
           &cmd,
           Tier::Balanced,
-          Model::Model(Provider::OpenAI, "gpt-5.6-sol".to_string()),
+          Model::Model(Provider::OpenAI, "gpt-6.2-sol".to_string()),
         );
         if let Err(err) =
           cai::rewrite_text(&Some(&model), &opts, &stdin, &prompt.join(" "))
@@ -738,7 +738,7 @@ async fn exec_with_args(args: Args, stdin: &str) {
         submit_prompt(
           &Some(&Model::Model(
             Provider::OpenAI,
-            "gpt-image-2.5-flare".to_string(),
+            "gpt-image-2.6-flare".to_string(),
           )),
           &opts,
           &format!("{stdin}{photo_prompt}"),
@@ -851,6 +851,42 @@ async fn exec_with_args(args: Args, stdin: &str) {
       Commands::Openai { model, prompt } => {
         submit_prompt(
           &Some(&Model::Model(Provider::OpenAI, model.to_string())),
+          &opts,
+          &format!("{stdin}{}", prompt.join(" ")),
+        )
+        .await
+      }
+      Commands::Gpt6 { prompt } => {
+        let model = shortcut_model(
+          &cmd,
+          Model::Model(Provider::OpenAI, "gpt-6.2-sol".to_string()),
+        );
+        submit_prompt(
+          &Some(&model),
+          &opts,
+          &format!("{stdin}{}", prompt.join(" ")),
+        )
+        .await
+      }
+      Commands::Gpt6Mini { prompt } => {
+        let model = shortcut_model(
+          &cmd,
+          Model::Model(Provider::OpenAI, "gpt-6.1-terra".to_string()),
+        );
+        submit_prompt(
+          &Some(&model),
+          &opts,
+          &format!("{stdin}{}", prompt.join(" ")),
+        )
+        .await
+      }
+      Commands::Gpt6Nano { prompt } => {
+        let model = shortcut_model(
+          &cmd,
+          Model::Model(Provider::OpenAI, "gpt-6-luna".to_string()),
+        );
+        submit_prompt(
+          &Some(&model),
           &opts,
           &format!("{stdin}{}", prompt.join(" ")),
         )
@@ -1092,8 +1128,8 @@ async fn exec_with_args(args: Args, stdin: &str) {
           Model::Model(Provider::Google, "gemini-3.8-flash".to_string()),
           Model::Model(Provider::Groq, "openai/gpt-oss-20b".to_string()),
           Model::Model(Provider::Llamafile, "".to_string()),
-          Model::Model(Provider::OpenAI, "gpt-5.6-terra".to_string()),
           Model::Model(Provider::Ollama, "gemma4".to_string()),
+          Model::Model(Provider::OpenAI, "gpt-6.1-terra".to_string()),
           Model::Model(
             Provider::XAI,
             "grok-4.20-0309-non-reasoning".to_string(),

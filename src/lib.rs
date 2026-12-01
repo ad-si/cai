@@ -644,7 +644,7 @@ fn get_api_request(
 }
 
 /// Bold label of the model a request is sent to
-/// (e.g. `🧠 OpenAI gpt-5.6-sol via Codex`)
+/// (e.g. `🧠 OpenAI gpt-6.2-sol via Codex`)
 fn model_label(req: &AiRequest) -> String {
   let label = get_used_model(&Model::Model(req.provider, req.model.clone()));
   match req.backend {
@@ -823,11 +823,11 @@ fn tier_model(provider: Provider, tier: Tier) -> Option<Model> {
     (Provider::Anthropic, Tier::Fast) => "claude-haiku-5-5",
     (Provider::Anthropic, Tier::Balanced) => "claude-sonnet-5-5",
     (Provider::Anthropic, Tier::Strong) => "claude-opus-5-5",
-    (Provider::OpenAI, Tier::Fast) => "gpt-5.6-luna",
-    (Provider::OpenAI, Tier::Balanced) => "gpt-5.6-terra",
-    (Provider::OpenAI, Tier::Strong) => "gpt-5.6-sol",
-    (Provider::OpenAI, Tier::Smart) => "gpt-6-astra",
     (Provider::Anthropic, Tier::Smart) => "claude-fable-5-2",
+    (Provider::OpenAI, Tier::Fast) => "gpt-6-luna",
+    (Provider::OpenAI, Tier::Balanced) => "gpt-6.1-terra",
+    (Provider::OpenAI, Tier::Strong) => "gpt-6.2-sol",
+    (Provider::OpenAI, Tier::Smart) => "gpt-6.2-astra",
     (Provider::Google, Tier::Fast) => "gemini-3.5-flash-lite",
     (Provider::Google, Tier::Balanced) => "gemini-3.8-flash",
     (Provider::Google, Tier::Strong) => "gemini-4-neon",
@@ -1025,14 +1025,14 @@ fn default_model_chain(full_config: &HashMap<String, String>) -> Vec<Model> {
     candidates.push(haiku.clone());
   }
   if is_subscription(Provider::OpenAI) {
-    candidates.push(Model::Model(Provider::OpenAI, "gpt-5.6-luna".to_string()));
+    candidates.push(Model::Model(Provider::OpenAI, "gpt-6-luna".to_string()));
   }
 
   candidates.push(Model::Model(Provider::Cerebras, "gpt-oss-120b".to_owned()));
-  // Subscribers already got gpt-5.6-luna via Codex above
+  // Subscribers already got gpt-6-luna via Codex above
   if !is_subscription(Provider::OpenAI) {
     candidates
-      .push(Model::Model(Provider::OpenAI, "gpt-5.6-terra".to_string()));
+      .push(Model::Model(Provider::OpenAI, "gpt-6.1-terra".to_string()));
   }
   candidates.push(haiku);
 
@@ -2649,7 +2649,7 @@ pub async fn generate_changelog(
   let model = tiered_model(
     "changelog",
     Tier::Strong,
-    Model::Model(Provider::OpenAI, "gpt-5.6-sol".to_string()),
+    Model::Model(Provider::OpenAI, "gpt-6.2-sol".to_string()),
   );
 
   exec_tool(&Some(&model), opts, &prompt).await
@@ -2668,7 +2668,7 @@ const OCR_PROMPT: &str = "Extract and return all text from this image. \
 const GOOGLE_OCR_MODEL: &str = "gemini-4-neon";
 
 /// Model used to extract text from images by default
-const OPENAI_OCR_MODEL: &str = "gpt-5.6-terra";
+const OPENAI_OCR_MODEL: &str = "gpt-6.1-terra";
 
 /// Extract all text from an image (or a PDF with Mistral OCR)
 /// and return the label of the used model along with the text.
@@ -2838,7 +2838,7 @@ pub async fn analyze_file_content(
     &Some(&tiered_model(
       "rename",
       Tier::Balanced,
-      Model::Model(Provider::OpenAI, "gpt-5.6-terra".to_string()),
+      Model::Model(Provider::OpenAI, "gpt-6.1-terra".to_string()),
     )),
     &secrets_path_str,
     &full_config,
@@ -2967,7 +2967,7 @@ pub const SPEECH_MODELS: &[(Provider, &str)] = &[
   (Provider::Mistral, "voxtral-mini-tts-latest"),
 ];
 pub const IMAGE_MODELS: &[(Provider, &str)] = &[
-  (Provider::OpenAI, "gpt-image-2.5-flare"),
+  (Provider::OpenAI, "gpt-image-2.6-flare"),
   (Provider::Google, "gemini-3.1-flash-image"),
   (Provider::XAI, "grok-imagine-image-2.0"),
   (Provider::Bfl, "flux-3-image"),
@@ -3367,7 +3367,7 @@ pub async fn edit_images(
   let secrets_path_str = get_secrets_path_str();
   let full_config = get_full_config(&secrets_path_str)?;
   let model =
-    &Model::Model(Provider::OpenAI, "gpt-image-2.5-sunburst".to_string());
+    &Model::Model(Provider::OpenAI, "gpt-image-2.6-sunburst".to_string());
   let (_used_model, http_req) =
     get_http_req(&Some(model), &secrets_path_str, &full_config)?;
   let http_req = http_req.require_api("Image editing")?;
@@ -3738,7 +3738,7 @@ pub async fn run_shell_command(
   let model = tiered_model(
     "run",
     Tier::Strong,
-    Model::Model(Provider::OpenAI, "gpt-5.6-sol".to_string()),
+    Model::Model(Provider::OpenAI, "gpt-6.2-sol".to_string()),
   );
   let secrets_path_str = get_secrets_path_str();
   let full_config = get_full_config(&secrets_path_str)?;
@@ -3959,7 +3959,7 @@ pub async fn create_commits(
   let model = tiered_model(
     "commit",
     Tier::Strong,
-    Model::Model(Provider::OpenAI, "gpt-5.6-sol".to_string()),
+    Model::Model(Provider::OpenAI, "gpt-6.2-sol".to_string()),
   );
 
   // Get AI analysis of commit groupings
@@ -4161,7 +4161,7 @@ pub async fn query_database(
   let model = tiered_model(
     "query",
     Tier::Strong,
-    Model::Model(Provider::OpenAI, "gpt-5.6-sol".to_string()),
+    Model::Model(Provider::OpenAI, "gpt-6.2-sol".to_string()),
   );
   let secrets_path_str = get_secrets_path_str();
   let full_config = get_full_config(&secrets_path_str)?;
@@ -4534,7 +4534,7 @@ mod tests {
       chain_for(&[]),
       [
         "Cerebras gpt-oss-120b",
-        "OpenAI gpt-5.6-terra",
+        "OpenAI gpt-6.1-terra",
         "Anthropic claude-haiku-5-5",
       ]
     );
@@ -4542,7 +4542,7 @@ mod tests {
       chain_for(&[("openai_via", "codex"), ("anthropic_via", "claude-code")]),
       [
         "Anthropic claude-haiku-5-5",
-        "OpenAI gpt-5.6-luna",
+        "OpenAI gpt-6-luna",
         "Cerebras gpt-oss-120b",
       ]
     );
@@ -4553,7 +4553,7 @@ mod tests {
       ]),
       [
         "Groq llama-3.1-8b-instant",
-        "OpenAI gpt-5.6-luna",
+        "OpenAI gpt-6-luna",
         "Cerebras gpt-oss-120b",
         "Anthropic claude-haiku-5-5",
       ]
@@ -4567,7 +4567,7 @@ mod tests {
       [
         "Anthropic claude-haiku-5-5",
         "Cerebras gpt-oss-120b",
-        "OpenAI gpt-5.6-terra",
+        "OpenAI gpt-6.1-terra",
       ]
     );
     // Unsupported providers are ignored
@@ -4593,10 +4593,10 @@ mod tests {
         )
         .to_string()
       };
-    let sol = (Provider::OpenAI, "gpt-5.6-sol");
+    let sol = (Provider::OpenAI, "gpt-6.2-sol");
     let anthropic = [("preferred_provider", "anthropic")];
 
-    assert_eq!(resolve(&[], Tier::Balanced, sol), "OpenAI gpt-5.6-sol");
+    assert_eq!(resolve(&[], Tier::Balanced, sol), "OpenAI gpt-6.2-sol");
     assert_eq!(
       resolve(&anthropic, Tier::Balanced, sol),
       "Anthropic claude-sonnet-5-5"
@@ -4620,7 +4620,7 @@ mod tests {
         Tier::Smart,
         (Provider::Anthropic, "claude-fable-5-2")
       ),
-      "OpenAI gpt-6-astra"
+      "OpenAI gpt-6.2-astra"
     );
     assert_eq!(
       resolve(
@@ -5031,9 +5031,9 @@ mod tests {
   fn test_gpt_models_use_max_completion_tokens() {
     let test_cases = vec![
       ("gpt-5.1", true),
-      ("gpt-5.6-sol", true),
-      ("gpt-5.6-luna", true),
-      ("gpt-6-astra", true),
+      ("gpt-6.2-sol", true),
+      ("gpt-6-luna", true),
+      ("gpt-6.2-astra", true),
       ("gpt-4o", false),
       ("gpt-4.1", false),
     ];
