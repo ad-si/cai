@@ -143,8 +143,8 @@ const DEEPSEEK_MODEL_MAPPING_SRC: [(&str, &str); 13] = [
   ("deepseek", "deepseek-v4-pro"),
   ("pro", "deepseek-v4-pro"),
   ("p", "deepseek-v4-pro"),
-  ("flash", "deepseek-v4-flash"),
-  ("f", "deepseek-v4-flash"),
+  ("flash", "deepseek-flash"),
+  ("f", "deepseek-flash"),
   // Version 4 models
   ("v4-flash", "deepseek-v4-flash"),
   ("v4-pro", "deepseek-v4-pro"),
