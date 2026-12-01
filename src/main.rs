@@ -1092,8 +1092,8 @@ async fn exec_with_args(args: Args, stdin: &str) {
           Model::Model(Provider::Google, "gemini-2.5-flash".to_string()),
           Model::Model(Provider::Groq, "openai/gpt-oss-20b".to_string()),
           Model::Model(Provider::Llamafile, "".to_string()),
-          Model::Model(Provider::Ollama, "llama3".to_string()),
           Model::Model(Provider::OpenAI, "gpt-5.6-terra".to_string()),
+          Model::Model(Provider::Ollama, "gemma4".to_string()),
           Model::Model(
             Provider::XAI,
             "grok-4.20-0309-non-reasoning".to_string(),

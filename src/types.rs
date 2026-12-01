@@ -31,7 +31,7 @@ pub enum Commands {
     prompt: Vec<String>,
   },
 
-  /// Shortcut for `ollama llama3.2`
+  /// Shortcut for `ollama gemma4`
   /// (or `apple` if Ollama isn't running on macOS)
   Local {
     /// The prompt to send to the AI model

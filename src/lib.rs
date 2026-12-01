@@ -770,7 +770,7 @@ pub fn shortcut_model(cmd: &Commands, default: Model) -> Model {
 /// Uses Ollama's default model, unless no Ollama server is running on macOS,
 /// in which case Apple's on-device model is used via `apfel`.
 pub async fn local_model(cmd: &Commands) -> Model {
-  let ollama = Model::Model(Provider::Ollama, "llama3.2".to_string());
+  let ollama = Model::Model(Provider::Ollama, "gemma4".to_string());
   if let Some(model) = shortcut_model_override(cmd) {
     return model;
   }
