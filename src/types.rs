@@ -25,7 +25,7 @@ pub enum Commands {
     prompt: Vec<String>,
   },
 
-  /// Shortcut for `anthropic claude-fable-5`
+  /// Shortcut for `anthropic claude-fable-5-2`
   Smart {
     /// The prompt to send to the AI model
     prompt: Vec<String>,

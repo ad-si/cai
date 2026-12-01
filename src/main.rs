@@ -288,7 +288,7 @@ async fn exec_with_args(args: Args, stdin: &str) {
         let model = shortcut_tiered_model(
           &cmd,
           Tier::Smart,
-          Model::Model(Provider::Anthropic, "claude-fable-5".to_string()),
+          Model::Model(Provider::Anthropic, "claude-fable-5-2".to_string()),
         );
         submit_prompt(
           &Some(&model),
@@ -927,7 +927,7 @@ async fn exec_with_args(args: Args, stdin: &str) {
       Commands::ClaudeFable { prompt } => {
         let model = shortcut_model(
           &cmd,
-          Model::Model(Provider::Anthropic, "claude-fable-5".to_string()),
+          Model::Model(Provider::Anthropic, "claude-fable-5-2".to_string()),
         );
         submit_prompt(
           &Some(&model),

@@ -823,11 +823,11 @@ fn tier_model(provider: Provider, tier: Tier) -> Option<Model> {
     (Provider::Anthropic, Tier::Fast) => "claude-haiku-5-5",
     (Provider::Anthropic, Tier::Balanced) => "claude-sonnet-5-5",
     (Provider::Anthropic, Tier::Strong) => "claude-opus-5-5",
-    (Provider::Anthropic, Tier::Smart) => "claude-fable-5",
     (Provider::OpenAI, Tier::Fast) => "gpt-5.6-luna",
     (Provider::OpenAI, Tier::Balanced) => "gpt-5.6-terra",
     (Provider::OpenAI, Tier::Strong) => "gpt-5.6-sol",
     (Provider::OpenAI, Tier::Smart) => "gpt-6-astra",
+    (Provider::Anthropic, Tier::Smart) => "claude-fable-5-2",
     (Provider::Google, Tier::Fast) => "gemini-3.5-flash-lite",
     (Provider::Google, Tier::Balanced) => "gemini-3.8-flash",
     (Provider::Google, Tier::Strong) => "gemini-3.1-pro-preview",
@@ -4618,7 +4618,7 @@ mod tests {
       resolve(
         &[("preferred_provider", "openai")],
         Tier::Smart,
-        (Provider::Anthropic, "claude-fable-5")
+        (Provider::Anthropic, "claude-fable-5-2")
       ),
       "OpenAI gpt-6-astra"
     );
@@ -4626,7 +4626,7 @@ mod tests {
       resolve(
         &[("preferred_provider", "google")],
         Tier::Smart,
-        (Provider::Anthropic, "claude-fable-5")
+        (Provider::Anthropic, "claude-fable-5-2")
       ),
       "Google gemini-4-argon"
     );
