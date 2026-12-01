@@ -1,5 +1,50 @@
 # Changelog
 
+## 2026-12-01 - v0.14.0
+
+- Add new subcommands
+    - `agent` - Run an agentic loop with tool use
+    - `run` - Generate a shell command and confirm before executing it
+    - `models` - List all models offered by every supported provider
+    - `imgedit` - Edit images (plus `--background` flag for `image` and `imgedit`)
+    - `video` - Generate videos
+    - `music` - Generate music with Google Lyria
+    - `embed` - Convert text into an embedding vector
+    - `smart` - Shortcut for the most capable Claude model
+    - `noul`, `choice`, `score`, `box`, `jev` - Ask TypeSafe's Jev questions
+      about text and images
+- Add new providers
+    - Mistral (default: Mistral Large 4)
+    - Black Forest Labs (FLUX image and video models)
+    - TypeSafe (Jev)
+    - Apple's on-device model via apfel
+      (used by `local` if Ollama isn't running on macOS)
+- Route OpenAI and Anthropic prompts through Codex and Claude Code subscriptions
+- Add `preferred_provider` config to use one provider's models where possible
+- Allow overriding the default model of each shortcut via config
+- Fall back to the next default model if a provider fails
+- Stream responses with live markdown rendering
+- Support JSON schema outputs for Anthropic models
+- Offer an AI fix when a command fails
+- Add OCR text extraction for image files
+- Select task models via `-m` instead of provider-specific commands
+  (replaces `google-image` and `google-ocr`)
+- Update default models
+    - Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5
+    - GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna
+      (new `gpt6`, `gpt6m`, `gpt6n` shortcuts; `gpt5*` use GPT-5.6)
+    - GPT Image 2.6 and GPT-Transcribe
+    - Gemini 4 Carbon and Neon, Gemini 3.8 Flash, Gemini 3.8 Flash TTS,
+      and Gemini Omni 1.2 Flash
+    - Grok 4.7, Grok Imagine image and video models
+    - DeepSeek V4 Pro and DeepSeek Flash
+    - Cerebras gpt-oss-120b as default fast model
+    - Gemma 4 as default Ollama model
+- Remove deprecated and retired models
+  (OpenAI o1, o3, o4-mini, and older GPT models, Perplexity Sonar Reasoning,
+  old Groq and xAI models)
+
+
 ## 2026-01-28 - v0.13.0
 
 - Add new subcommands
